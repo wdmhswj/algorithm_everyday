@@ -6070,6 +6070,16 @@ Level 1 的视频包含所有你好友观看过的视频，level 2 的视频包�
 #### 思路
 - Dijkstra算法：使用 Dijkstra 算法计算从 src1、src2 和 dest 出发到所有其他节点的最短路径。分别计算从 src1 到所有节点的最短距离 dist1，从 src2 到所有节点的最短距离 dist2，以及从 dest 到所有节点的最短距离 dist3（需要反向图）。然后遍历所有节点 i，计算 dist1[i] + dist2[i] + dist3[i] 的最小值，即为所需子图的最小边权和。如果没有这样的子图，则返回 -1。时间复杂度O((n + m) log n)，空间复杂度O(n + m)，其中 n 为节点数，m 为边数。最终路径的组成一定是 src1 -> i -> dest 和 src2 -> i -> dest 的组合，src1 和 src2 先分叉到某个节点 i，然后再汇合到 dest。假设节点 i 之前存在共享的路径，即 src1 -> j -> i 和 src2 -> j -> i，那么可以将 j 之后的路径合并为一条路径，形成 src1 -> j -> i -> dest 和 src2 -> j -> i -> dest 的组合，边权和不变，因此节点 i 之前不存在共享路径。最终的最优解一定是 src1 -> i -> dest 和 src2 -> i -> dest 的组合。
 
+### 设计可以求最短路径的图类
+#### 题目描述
+给你一个有 n 个节点的 有向带权 图，节点编号为 0 到 n - 1 。图中的初始边用数组 edges 表示，其中 edges[i] = [fromi, toi, edgeCosti] 表示从 fromi 到 toi 有一条代价为 edgeCosti 的边。
+请你实现一个 Graph 类：
+- Graph(int n, int[][] edges) 初始化图有 n 个节点，并输入初始边。
+- addEdge(int[] edge) 向边集中添加一条边，其中 edge = [from, to, edgeCost] 。数据保证添加这条边之前对应的两个节点之间没有有向边。
+- int shortestPath(int node1, int node2) 返回从节点 node1 到 node2 的路径 最小 代价。如果路径不存在，返回 -1 。一条路径的代价是路径中所有边代价之和。
+#### 思路
+- Dijkstra算法：使用 Dijkstra 算法计算从 node1 到 node2 的最短路径。每次调用 shortestPath 方法时，使用优先队列实现 Dijkstra 算法，计算从 node1 到所有其他节点的最短距离，并返回到 node2 的距离。如果不存在路径，则返回 -1。时间复杂度O((n + m) log n)，空间复杂度O(n + m)，其中 n 为节点数，m 为边数。由于每次 shortestPath 调用都需要重新计算最短路径，因此可以考虑在 addEdge 方法中维护一个邻接表，并在 shortestPath 方法中使用该邻接表进行 Dijkstra 算法的计算。
+- Floyd-Warshall算法：使用 Floyd-Warshall 算法预处理所有节点之间的最短路径。初始化一个 n x n 的距离矩阵 dist，其中 dist[i][j] 表示从节点 i 到节点 j 的最短距离，初始值为无穷大，dist[i][i] = 0。对于每条边 [from, to, edgeCost]，更新 dist[from][to] = edgeCost。然后使用三重循环更新距离矩阵，计算所有节点之间的最短路径。每次调用 shortestPath 方法时，直接返回 dist[node1][node2]，如果为无穷大，则返回 -1。时间复杂度O(n^3)，空间复杂度O(n^2)。
 
 ## 灵茶山艾府_刷题
 ### 定长子串中元音的最大数目
