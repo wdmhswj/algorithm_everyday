@@ -6089,6 +6089,16 @@ Level 1 的视频包含所有你好友观看过的视频，level 2 的视频包�
 #### 思路
 - Dijkstra算法：使用 Dijkstra 算法计算每个城市到其他城市的最短路径。对于每个城市，统计在距离阈值以内可到达的城市数量。最后返回可到达城市最少的城市编号，如果有多个，则返回编号最大的城市。时间复杂度O(n * (n + m) log n)，空间复杂度O(n + m)，其中 n 为城市数，m 为边数。
 
+### 根据描述创建二叉树
+#### 题目描述
+给你一个二维整数数组 descriptions ，其中 descriptions[i] = [parenti, childi, isLefti] 表示 parenti 是 childi 在 二叉树 中的 父节点，二叉树中各节点的值 互不相同 。此外：
+- 如果 isLefti == 1 ，那么 childi 就是 parenti 的左子节点。
+- 如果 isLefti == 0 ，那么 childi 就是 parenti 的右子节点。
+请你根据 descriptions 的描述来构造二叉树并返回其 根节点 。
+测试用例会保证可以构造出 有效 的二叉树。
+#### 思路
+- 哈希表 + 集合：使用哈希表存储每个节点的值与对应的 TreeNode 对象的映射关系。遍历 descriptions 数组，对于每个描述，检查 parent 和 child 是否已经存在于哈希表中，如果不存在则创建新的 TreeNode 对象并加入哈希表。根据 isLeft 的值，将 child 设置为 parent 的左子节点或右子节点。同时，使用一个集合记录所有的 child 节点。最后，根节点就是不在 child 集合中的那个节点。时间复杂度O(n)，空间复杂度O(n)。
+
 ## 灵茶山艾府_刷题
 ### 定长子串中元音的最大数目
 #### 题目描述
