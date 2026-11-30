@@ -6081,6 +6081,14 @@ Level 1 的视频包含所有你好友观看过的视频，level 2 的视频包�
 - Dijkstra算法：使用 Dijkstra 算法计算从 node1 到 node2 的最短路径。每次调用 shortestPath 方法时，使用优先队列实现 Dijkstra 算法，计算从 node1 到所有其他节点的最短距离，并返回到 node2 的距离。如果不存在路径，则返回 -1。时间复杂度O((n + m) log n)，空间复杂度O(n + m)，其中 n 为节点数，m 为边数。由于每次 shortestPath 调用都需要重新计算最短路径，因此可以考虑在 addEdge 方法中维护一个邻接表，并在 shortestPath 方法中使用该邻接表进行 Dijkstra 算法的计算。
 - Floyd-Warshall算法：使用 Floyd-Warshall 算法预处理所有节点之间的最短路径。初始化一个 n x n 的距离矩阵 dist，其中 dist[i][j] 表示从节点 i 到节点 j 的最短距离，初始值为无穷大，dist[i][i] = 0。对于每条边 [from, to, edgeCost]，更新 dist[from][to] = edgeCost。然后使用三重循环更新距离矩阵，计算所有节点之间的最短路径。每次调用 shortestPath 方法时，直接返回 dist[node1][node2]，如果为无穷大，则返回 -1。时间复杂度O(n^3)，空间复杂度O(n^2)。
 
+### 阈值距离内邻居最少的城市
+#### 题目描述
+有 n 个城市，按从 0 到 n-1 编号。给你一个边数组 edges，其中 edges[i] = [fromi, toi, weighti] 代表 fromi 和 toi 两个城市之间的双向加权边，距离阈值是一个整数 distanceThreshold。
+返回在路径距离限制为 distanceThreshold 以内可到达城市最少的城市。如果有多个这样的城市，则返回编号最大的城市。
+注意，连接城市 i 和 j 的路径的距离等于沿该路径的所有边的权重之和。
+#### 思路
+- Dijkstra算法：使用 Dijkstra 算法计算每个城市到其他城市的最短路径。对于每个城市，统计在距离阈值以内可到达的城市数量。最后返回可到达城市最少的城市编号，如果有多个，则返回编号最大的城市。时间复杂度O(n * (n + m) log n)，空间复杂度O(n + m)，其中 n 为城市数，m 为边数。
+
 ## 灵茶山艾府_刷题
 ### 定长子串中元音的最大数目
 #### 题目描述
