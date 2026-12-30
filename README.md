@@ -6364,6 +6364,32 @@ Alice 和 Bob 轮流进行，Alice 先开始 。 每回合，玩家从行的 开
 #### 思路
 - 反向 BFS + 博弈论：从老鼠获胜和猫获胜的状态出发，反向推导出每个状态的结果。使用队列存储待处理的状态，逐步更新每个状态的结果，直到所有状态都被处理。时间复杂度O(n^2 * d)，空间复杂度O(n^2 * d)，其中 n 为节点数，d 是图中的最大度数。
 
+### 组合两个表
+#### 题目描述
+给你两个表：Person 和 Address。Person 表包含每个人的 firstName、lastName 和 personId。Address 表包含每个人的 city、state 和 personId。
+请编写一个 SQL 查询，返回每个人的 firstName、lastName、city 和 state。如果某人没有对应的地址，则 city 和 state 为 NULL。
+#### 思路
+- 左连接：使用 LEFT JOIN 将 Person 表和 Address 表连接起来，确保即使某人没有对应的地址，也能返回该人的信息。时间复杂度O(n + m)，空间复杂度O(n + m)，其中 n 为 Person 表的行数，m 为 Address 表的行数。
+#### SQL 查询
+```sql
+SELECT p.firstName, p.lastName, a.city, a.state
+FROM Person p
+LEFT JOIN Address a ON p.personId = a.personId
+```
+
+### 超过经理收入的员工
+#### 题目描述
+给你一张表 Employee，包含每个员工的 id、name 和 managerId。请编写一个 SQL 查询，返回所有收入高于其经理的员工的名字。
+#### 思路
+- 自连接：将 Employee 表与自身连接，将每个员工与其经理的信息连接起来，然后筛选出收入高于经理的员工。时间复杂度O(n log n)，空间复杂度O(n)，其中 n 为员工数量。
+#### SQL 查询
+```sql
+SELECT e.name AS Employee
+FROM Employee e
+JOIN Employee m ON e.managerId = m.id
+WHERE e.salary > m.salary;
+```
+
 
 ## 灵茶山艾府_刷题
 ### 定长子串中元音的最大数目
