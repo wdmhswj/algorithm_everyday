@@ -6390,6 +6390,31 @@ JOIN Employee m ON e.managerId = m.id
 WHERE e.salary > m.salary;
 ```
 
+### 有趣的电影
+#### 题目描述
+给你一张表 Cinema，包含每个电影的 id、movie 和 description。请编写一个 SQL 查询，返回所有描述不为 'boring' 且 id 为奇数的电影，按评分降序排列。
+#### 思路
+- 条件筛选 + 排序：使用 WHERE 子句筛选出描述不为 'boring' 且 id 为奇数的电影，然后使用 ORDER BY 子句按评分降序排列。时间复杂度O(n log n)，空间复杂度O(n)，其中 n 为电影数量。
+#### SQL 查询
+```sql
+SELECT id, movie, description, rating
+FROM Cinema
+WHERE description != 'boring' AND id % 2 = 1
+ORDER BY rating DESC;
+```
+
+### 寻找用户推荐人
+#### 题目描述
+给你一张表 Customer，包含每个用户的 id、name 和 referee_id。请编写一个 SQL 查询，返回所有推荐人不是 2 的用户的名字。如果用户没有推荐人，则返回该用户。
+#### 思路
+- 条件筛选：使用 WHERE 子句筛选出推荐人不是 2 的用户，同时使用 OR 条件处理没有推荐人的情况。时间复杂度O(n)，空间复杂度O(n)，其中 n 为用户数量。
+#### SQL 查询
+```sql
+SELECT name
+FROM Customer
+WHERE referee_id IS NULL OR referee_id != 2;
+```
+
 
 ## 灵茶山艾府_刷题
 ### 定长子串中元音的最大数目
