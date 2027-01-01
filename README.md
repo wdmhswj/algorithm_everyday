@@ -6415,6 +6415,60 @@ FROM Customer
 WHERE referee_id IS NULL OR referee_id != 2;
 ```
 
+### 订单最多的客户
+#### 题目描述
+表: Orders
+
++-----------------+----------+
+| Column Name     | Type     |
++-----------------+----------+
+| order_number    | int      |
+| customer_number | int      |
++-----------------+----------+
+在 SQL 中，Order_number是该表的主键。
+此表包含关于订单ID和客户ID的信息。
+ 
+
+查找下了 最多订单 的客户的 customer_number 。
+
+测试用例生成后， 恰好有一个客户 比任何其他客户下了更多的订单。
+#### 思路
+- 分组 + 排序 + 限制：使用 GROUP BY 子句按 customer_number 分组，统计每个客户的订单数量，然后使用 ORDER BY 子句按订单数量降序排列，最后使用 LIMIT 子句取第一个结果。时间复杂度O(n log n)，空间复杂度O(n)，其中 n 为订单数量。
+#### SQL 查询
+```sql
+SELECT customer_number
+FROM Orders
+GROUP BY customer_number
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+```
+
+### 至少 5 名学生的课
+#### 题目描述
+表: Courses
+
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| student     | varchar |
+| class       | varchar |
++-------------+---------+
+(student, class)是该表的主键（不同值的列的组合）。
+该表的每一行表示学生的名字和他们注册的课程。
+查询 至少有 5 个学生 的所有课程。
+以 任意顺序 返回结果表。
+#### 思路
+- 分组 + 条件筛选：使用 GROUP BY 子句按 class 分组，统计每个课程的 student 数量，然后使用 HAVING 子句筛选出至少有 5 个学生的课程。时间复杂度O(n log n)，空间复杂度O(n)，其中 n 为学生数量。注意 HAVING 子句是在分组之后进行筛选的。
+#### SQL 查询
+```sql
+SELECT class
+FROM Courses
+GROUP BY class
+HAVING COUNT(*) >= 5;
+```
+
+
+
 
 ## 灵茶山艾府_刷题
 ### 定长子串中元音的最大数目
